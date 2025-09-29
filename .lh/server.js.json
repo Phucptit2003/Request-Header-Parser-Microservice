@@ -1,0 +1,18 @@
+{
+    "sourceFile": "server.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1759118929195,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1759118929195,
+            "name": "Commit-0",
+            "content": "const express = require('express');\r\nconst cors = require('cors');\r\nconst path = require('path');\r\n\r\n\r\nconst app = express();\r\napp.use(cors());\r\napp.use(express.static(path.join(__dirname, 'public')));\r\n\r\n\r\napp.get('/', (req, res) => {\r\nres.sendFile(path.join(__dirname, 'public', 'index.html'));\r\n});\r\n\r\n\r\n// API endpoint: /api/whoami\r\napp.get('/api/whoami', (req, res) => {\r\n// X-Forwarded-For header may contain client IPs when behind proxy\r\nconst ipaddress = req.headers['x-forwarded-for'] || req.socket.remoteAddress || req.ip;\r\nconst language = req.headers['accept-language'] || '';\r\nconst software = req.headers['user-agent'] || '';\r\n\r\n\r\nres.json({ ipaddress, language, software });\r\n});\r\n\r\n\r\nconst PORT = process.env.PORT || 3000;\r\napp.listen(PORT, () => {\r\nconsole.log(`Server listening on port ${PORT}`);\r\n});"
+        }
+    ]
+}
